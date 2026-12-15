@@ -40,8 +40,8 @@ Repository: book-management-group8
 | Orillenedo | Hassan | Gana |
 | Granada | Orillenedo | Gana |
 
-## Tasks (one GitHub Issue each)
 
+## Tasks 
 | # | Issue title | Assignee |
 |---|---|---|
 | 1 | Set up repository, collaborators and branch protection | Gana |
