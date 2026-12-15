@@ -1,4 +1,4 @@
-# PLAN.md - Group 8 Task Distribution Plan
+ Group 8 Task Distribution Plan
 
 Project: Book Management System (Git and GitHub team lab)
 Repository: book-management-group8
