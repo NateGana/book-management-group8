@@ -14,7 +14,6 @@ Repository: book-management-group8
 | John Isidore S. Granada | DevOps / Docker Engineer | Dockerfile, docker-compose.yml, `.env.example`, one-command startup | `feature/docker-setup` | --- |
 | Mikaela Denisse J. Del Rosario | QA / Documentation | Delete book (with confirmation), testing, bug Issues, README | `feature/delete-book`, `docs/readme` | --- |
 
-Every member owns at least one feature and writes code that gets merged.
 
 
 ## Team agreements
