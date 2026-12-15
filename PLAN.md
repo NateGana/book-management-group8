@@ -49,3 +49,15 @@ Every member owns at least one feature and writes code that gets merged.
 - **Projects board:** move your card To Do, In Progress, In Review, Done as you work.
 - **Passwords:** never commit `.env` or real passwords. Only `.env.example` is committed.
 - **Communication:** group chat, plus a short check-in before each lab session.
+
+
+## Who Reviews and Merges PRs
+
+| Author | Reviewer | Merged by |
+|---|---|---|
+| Gana | Granada | Gana |
+| Del Rosario | Gana | Gana |
+| Ortiz | Del Rosario | Gana |
+| Hassan | Ortiz | Gana |
+| Orillenedo | Hassan | Gana |
+| Granada | Orillenedo | Gana |
