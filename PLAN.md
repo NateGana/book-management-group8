@@ -10,11 +10,11 @@ Repository: book-management-group8
 | Member name | Role | Assigned tasks / features | Branch name(s) | Target date |
 |---|---|---|---|---|
 | Nathaniel E. Gana | Project Lead / Repo Maintainer | Repo setup, PLAN.md, Issues, Projects board, merging PRs, Categories (add / list) | `feature/categories` | TBD |
-| Mikaela Denisse J. Del Rosario | Database Engineer | `database/init.sql` (tables + seed data), `src/config/db.php`, Add book | `feature/database`, `feature/add-book` | TBD |
+| Cyrus Ken D. Orillenedo | Database Engineer | `database/init.sql` (tables + seed data), `src/config/db.php`, Add book | `feature/database`, `feature/add-book` | TBD |
 | Crystller B. Ortiz | Backend Developer | List books, Search / filter, Edit book | `feature/list-books`, `feature/search-filter`, `feature/edit-book` | TBD |
 | Rhyvac Lawrence B. Hassan | Frontend / UI Developer | Layout, forms, tables, CSS, form validation | `feature/ui-layout`, `feature/form-validation` | TBD |
-| Cyrus Ken D. Orillenedo | DevOps / Docker Engineer | Dockerfile, docker-compose.yml, `.env.example`, one-command startup | `feature/docker-setup` | TBD |
-| John Isidore S. Granada | QA / Documentation | Delete book (with confirmation), testing, bug Issues, README | `feature/delete-book`, `docs/readme` | TBD |
+| John Isidore S. Granada | DevOps / Docker Engineer | Dockerfile, docker-compose.yml, `.env.example`, one-command startup | `feature/docker-setup` | TBD |
+| Mikaela Denisse J. Del Rosario | QA / Documentation | Delete book (with confirmation), testing, bug Issues, README | `feature/delete-book`, `docs/readme` | TBD |
 
 Every member owns at least one feature and writes code that gets merged.
 
@@ -25,19 +25,19 @@ Every member owns at least one feature and writes code that gets merged.
 | 1 | Set up repository, collaborators and branch protection | Gana |
 | 2 | Write PLAN.md and create the Projects board | Gana |
 | 3 | Categories: add and list | Gana |
-| 4 | Database: init.sql with categories and books tables + sample data | Del Rosario |
-| 5 | Database connection: config/db.php | Del Rosario |
-| 6 | Add book: form and insert query | Del Rosario |
+| 4 | Database: init.sql with categories and books tables + sample data | Cyrus |
+| 5 | Database connection: config/db.php | Cyrus |
+| 6 | Add book: form and insert query | Cyrus |
 | 7 | List books: table of all books | Ortiz |
 | 8 | Search by title/author and filter by category | Ortiz |
 | 9 | Edit book | Ortiz |
 | 10 | Layout, forms and CSS | Hassan |
 | 11 | Form validation (client side) | Hassan |
-| 12 | Docker: Dockerfile, docker-compose.yml, .env.example | Cyrus |
-| 13 | Check that one command runs the app on another machine | Cyrus |
-| 14 | Delete book with confirmation prompt | Granada |
-| 15 | Test every feature and file bug Issues | Granada |
-| 16 | README: description, setup, screenshots, members, Merge Conflict Log | Granada |
+| 12 | Docker: Dockerfile, docker-compose.yml, .env.example | Granada |
+| 13 | Check that one command runs the app on another machine | Granada |
+| 14 | Delete book with confirmation prompt | Del Rosario |
+| 15 | Test every feature and file bug Issues | Del Rosario |
+| 16 | README: description, setup, screenshots, members, Merge Conflict Log | Del Rosario |
 | 17 | Merge conflict exercise and screenshots | Hassan + Gana |
 
 ## Team agreements
