@@ -7,8 +7,8 @@ Repository: book-management-group8
 
 | Member name | Role | Assigned tasks / features | Branch name(s) | Target date |
 |---|---|---|---|---|
-| Nathaniel E. Gana | Project Lead / Repo Maintainer | Repo setup, PLAN.md, Issues, Projects board, merging PRs, Categories (add / list) | `feature/categories` | Dec 16 |
-| Cyrus Ken D. Orillenedo | Database Engineer | `database/init.sql` (tables + seed data), `src/config/db.php`, Add book | `feature/database`, `feature/add-book` |  Dec 17 |
+| Nathaniel E. Gana | Project Lead / Repo Maintainer | Repo setup, PLAN.md, Issues, Projects board, merging PRs, Categories (add / list) | `feature/categories` | Dec 15 |
+| Cyrus Ken D. Orillenedo | Database Engineer | `database/init.sql` (tables + seed data), `src/config/db.php`, Add book | `feature/database`, `feature/add-book` |  Dec 16 |
 | Crystller B. Ortiz | Backend Developer | List books, Search / filter, Edit book | `feature/list-books`, `feature/search-filter`, `feature/edit-book` |  Dec 18 |
 | Rhyvac Lawrence B. Hassan | Frontend / UI Developer | Layout, forms, tables, CSS, form validation | `feature/ui-layout`, `feature/form-validation` |  Dec 19 |
 | John Isidore S. Granada | DevOps / Docker Engineer | Dockerfile, docker-compose.yml, `.env.example`, one-command startup | `feature/docker-setup` |  Dec 20 |
