@@ -1,0 +1,14 @@
+# Secrets: never commit the real .env file
+.env
+
+# PHP / tools
+vendor/
+node_modules/
+composer.phar
+
+# Editors and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

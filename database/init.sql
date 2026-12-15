@@ -1,0 +1,5 @@
+-- TODO: Del Rosario (Database Engineer)
+-- Create the categories table (id, name) and the books table
+-- (id, title, author, isbn, category_id, year_published, quantity, created_at).
+-- Add a few sample categories and books so the app has data to show.
+-- This file runs automatically the first time the db container starts.
