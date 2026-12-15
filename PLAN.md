@@ -16,27 +16,6 @@ Repository: book-management-group8
 
 Every member owns at least one feature and writes code that gets merged.
 
-## Tasks (one GitHub Issue each)
-
-| # | Issue title | Assignee |
-|---|---|---|
-| 1 | Set up repository, collaborators and branch protection | Gana |
-| 2 | Write PLAN.md and create the Projects board | Gana |
-| 3 | Categories: add and list | Gana |
-| 4 | Database: init.sql with categories and books tables + sample data | Cyrus |
-| 5 | Database connection: config/db.php | Cyrus |
-| 6 | Add book: form and insert query | Cyrus |
-| 7 | List books: table of all books | Ortiz |
-| 8 | Search by title/author and filter by category | Ortiz |
-| 9 | Edit book | Ortiz |
-| 10 | Layout, forms and CSS | Hassan |
-| 11 | Form validation (client side) | Hassan |
-| 12 | Docker: Dockerfile, docker-compose.yml, .env.example | Granada |
-| 13 | Check that one command runs the app on another machine | Granada |
-| 14 | Delete book with confirmation prompt | Del Rosario |
-| 15 | Test every feature and file bug Issues | Del Rosario |
-| 16 | README: description, setup, screenshots, members, Merge Conflict Log | Del Rosario |
-| 17 | Merge conflict exercise and screenshots | Hassan + Gana |
 
 ## Team agreements
 
@@ -61,3 +40,26 @@ Every member owns at least one feature and writes code that gets merged.
 | Hassan | Ortiz | Gana |
 | Orillenedo | Hassan | Gana |
 | Granada | Orillenedo | Gana |
+
+
+## Tasks (one GitHub Issue each)
+
+| # | Issue title | Assignee |
+|---|---|---|
+| 1 | Set up repository, collaborators and branch protection | Gana |
+| 2 | Write PLAN.md and create the Projects board | Gana |
+| 3 | Categories: add and list | Gana |
+| 4 | Database: init.sql with categories and books tables + sample data | Cyrus |
+| 5 | Database connection: config/db.php | Cyrus |
+| 6 | Add book: form and insert query | Cyrus |
+| 7 | List books: table of all books | Ortiz |
+| 8 | Search by title/author and filter by category | Ortiz |
+| 9 | Edit book | Ortiz |
+| 10 | Layout, forms and CSS | Hassan |
+| 11 | Form validation (client side) | Hassan |
+| 12 | Docker: Dockerfile, docker-compose.yml, .env.example | Granada |
+| 13 | Check that one command runs the app on another machine | Granada |
+| 14 | Delete book with confirmation prompt | Del Rosario |
+| 15 | Test every feature and file bug Issues | Del Rosario |
+| 16 | README: description, setup, screenshots, members, Merge Conflict Log | Del Rosario |
+| 17 | Merge conflict exercise and screenshots | Hassan + Gana |
