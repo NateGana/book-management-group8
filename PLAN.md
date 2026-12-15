@@ -3,7 +3,7 @@
 Project: Book Management System (Git and GitHub team lab)
 Repository: book-management-group8
 
-> This is our proposed plan. It was written by the Project Lead and must be confirmed by the whole group.
+> This is our proposed plan. 
 
 ## Task Distribution Plan
 
