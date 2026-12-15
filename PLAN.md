@@ -3,8 +3,6 @@
 Project: Book Management System (Git and GitHub team lab)
 Repository: book-management-group8
 
-> This is our proposed plan. 
-
 ## Task Distribution Plan
 
 | Member name | Role | Assigned tasks / features | Branch name(s) | Target date |
