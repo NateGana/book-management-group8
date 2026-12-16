@@ -1,0 +1,41 @@
+<?php
+/**
+ * Search + category filter bar for the book list.
+ * Owner: Rhyvac Lawrence B. Hassan (Frontend / UI Developer)
+ *
+ * VARIABLES
+ *   $categories  array   rows with keys: id, name
+ *   $q           string  (optional) current search text
+ *   $categoryId  string  (optional) currently selected category id
+ *
+ * GET PARAMETERS SENT: q, category_id   (target: /books/list.php)
+ */
+require_once __DIR__ . '/helpers.php';
+
+$q          = $q ?? '';
+$categoryId = (string) ($categoryId ?? '');
+?>
+<form class="panel toolbar" method="get" action="/books/list.php" role="search">
+  <div class="field">
+    <label for="q">Search by title or author</label>
+    <input class="input" type="search" id="q" name="q" value="<?= e($q) ?>"
+           placeholder="e.g. Clean Code or Robert Martin" maxlength="100">
+  </div>
+
+  <div class="field">
+    <label for="filter_category">Category</label>
+    <select class="select" id="filter_category" name="category_id">
+      <option value="">All categories</option>
+      <?php foreach ($categories as $category): ?>
+        <option value="<?= e($category['id']) ?>"<?= $categoryId === (string) $category['id'] ? ' selected' : '' ?>>
+          <?= e($category['name']) ?>
+        </option>
+      <?php endforeach; ?>
+    </select>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn" type="submit">Search</button>
+    <a class="btn btn-secondary" href="/books/list.php">Clear</a>
+  </div>
+</form>
