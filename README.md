@@ -18,11 +18,11 @@ A small web app for a librarian or admin to keep a record of books: add, view, s
 | Member | Role |
 |---|---|
 | Nathaniel E. Gana | Project Lead / Repo Maintainer |
-| Mikaela Denisse J. Del Rosario | Database Engineer |
+| Cyrus Ken D. Orillenedo | Database Engineer |
 | Crystller B. Ortiz | Backend Developer |
 | Rhyvac Lawrence B. Hassan | Frontend / UI Developer |
-| Cyrus Ken D. Orillenedo | DevOps / Docker Engineer |
-| John Isidore S. Granada | QA / Documentation |
+| John Isidore S. Granada | DevOps / Docker Engineer |
+| Mikaela Denisse J. Del Rosario | QA / Documentation |
 
 The full task list is in [PLAN.md](PLAN.md).
 
