@@ -1,6 +1,3 @@
-<?php
-// TODO: Del Rosario - Add book: form (title, author, ISBN, category, year published, quantity)
-// and an INSERT with a prepared statement. Validate input on the server.
 
 <?php
 
@@ -20,6 +17,7 @@ require_once __DIR__ . '/../config/db.php';
  * Returns:
  * success - true or false
  * message - Result message
+ * book_id - ID of the inserted book (if successful)
  */
 
 function addBook(
@@ -32,11 +30,19 @@ function addBook(
 ) {
     global $pdo;
 
+    // Clean input
+    $title = trim($title);
+    $author = trim($author);
+    $isbn = trim($isbn);
+
     // Validate input
     if (
-        empty(trim($title)) ||
-        empty(trim($author)) ||
-        empty(trim($isbn)) ||
+        $title === '' ||
+        $author === '' ||
+        $isbn === '' ||
+        !is_numeric($category_id) ||
+        !is_numeric($year_published) ||
+        !is_numeric($quantity) ||
         $category_id <= 0 ||
         $year_published < 1000 ||
         $year_published > date('Y') ||
@@ -56,12 +62,12 @@ function addBook(
         $stmt = $pdo->prepare($sql);
 
         $stmt->execute([
-            trim($title),
-            trim($author),
-            trim($isbn),
-            $category_id,
-            $year_published,
-            $quantity
+            $title,
+            $author,
+            $isbn,
+            (int) $category_id,
+            (int) $year_published,
+            (int) $quantity
         ]);
 
         return [
