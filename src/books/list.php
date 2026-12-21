@@ -4,15 +4,37 @@
 
 require_once __DIR__ . '/../config/db.php';
 
-$stmt = $pdo->prepare(
-    'SELECT b.id, b.title, b.author, b.isbn, c.name AS category,
-            b.year_published, b.quantity
-     FROM books b
-     LEFT JOIN categories c ON b.category_id = c.id
-     ORDER BY b.created_at DESC, b.id DESC'
-);
-$stmt->execute();
+$search     = trim($_GET['search'] ?? '');
+$categoryId = (int)($_GET['category'] ?? 0);
+
+$sql = 'SELECT b.id, b.title, b.author, b.isbn, c.name AS category,
+               b.year_published, b.quantity
+        FROM books b
+        LEFT JOIN categories c ON b.category_id = c.id';
+$where  = [];
+$params = [];
+
+if ($search !== '') {
+    $where[] = '(b.title LIKE :search_title OR b.author LIKE :search_author)';
+    $params[':search_title']  = '%' . $search . '%';
+    $params[':search_author'] = '%' . $search . '%';
+}
+if ($categoryId > 0) {
+    $where[] = 'b.category_id = :category_id';
+    $params[':category_id'] = $categoryId;
+}
+if ($where) {
+    $sql .= ' WHERE ' . implode(' AND ', $where);
+}
+$sql .= ' ORDER BY b.created_at DESC, b.id DESC';
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute($params);
 $books = $stmt->fetchAll();
+
+$catStmt = $pdo->prepare('SELECT id, name FROM categories ORDER BY name');
+$catStmt->execute();
+$categories = $catStmt->fetchAll();
 
 $updated = isset($_GET['updated']);
 $deleted = isset($_GET['deleted']);
@@ -34,7 +56,22 @@ $added   = isset($_GET['added']);
     <?php if ($updated): ?><p>Book updated.</p><?php endif; ?>
     <?php if ($deleted): ?><p>Book deleted.</p><?php endif; ?>
 
-    <?php // --- Part 2: table (commit 2) --- ?>
+    <form method="get" action="list.php">
+        <input type="text" name="search" placeholder="Search title or author"
+               value="<?= htmlspecialchars($search) ?>">
+        <select name="category">
+            <option value="0">All categories</option>
+            <?php foreach ($categories as $cat): ?>
+                <option value="<?= (int)$cat['id'] ?>"
+                    <?= $categoryId === (int)$cat['id'] ? 'selected' : '' ?>>
+                    <?= htmlspecialchars($cat['name']) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+        <button type="submit">Search</button>
+        <a href="list.php">Reset</a>
+    </form>
+
     <table border="1" cellpadding="6">
         <thead>
             <tr>
@@ -48,7 +85,6 @@ $added   = isset($_GET['added']);
             </tr>
         </thead>
         <tbody>
-            <?php // --- Part 3: empty state (commit 3) --- ?>
             <?php if (empty($books)): ?>
                 <tr><td colspan="7">No books found.</td></tr>
             <?php endif; ?>
