@@ -10,7 +10,8 @@
  *   $book         array   (optional) existing values; keys match DB columns:
  *                         id, title, author, isbn, category_id,
  *                         year_published, quantity
- *   $errors       array   (optional) server-side errors: ['title' => 'message']
+ *   $errors       array   (optional) server-side errors: ['title' => 'message'];
+ *                         the key 'form' is shown as a general message
  *
  * FIELD NAMES POSTED:
  *   title, author, isbn, category_id, year_published, quantity (+ id on edit)
@@ -38,7 +39,11 @@ $err = static function (string $name) use ($errors): string {
     <h2>Please fix the following</h2>
     <ul>
       <?php foreach ($errors as $field => $message): ?>
-        <li><a href="#<?= e($field) ?>"><?= e($message) ?></a></li>
+        <?php if ($field === 'form'): ?>
+          <li><?= e($message) ?></li>
+        <?php else: ?>
+          <li><a href="#<?= e($field) ?>"><?= e($message) ?></a></li>
+        <?php endif; ?>
       <?php endforeach; ?>
     </ul>
   </div>
@@ -61,7 +66,7 @@ $err = static function (string $name) use ($errors): string {
 
     <div class="field">
       <label for="author">Author <span class="req" aria-hidden="true">*</span></label>
-      <input class="input" type="text" id="author" name="author" required maxlength="255"
+      <input class="input" type="text" id="author" name="author" required maxlength="150"
              value="<?= e($book['author'] ?? '') ?>" autocomplete="off" <?= $aria('author') ?>>
       <?= $err('author') ?>
     </div>
