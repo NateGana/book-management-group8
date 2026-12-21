@@ -1,5 +1,6 @@
 <?php
-// TODO: Ortiz - Edit book: load one book, show it in a form, UPDATE with a prepared statement.
+// Edit book (Ortiz): load one book, UPDATE with a prepared statement.
+// The page layout and the form come from includes/ (Hassan).
 
 require_once __DIR__ . '/../config/db.php';
 
@@ -18,6 +19,7 @@ $catStmt = $pdo->prepare('SELECT id, name FROM categories ORDER BY name');
 $catStmt->execute();
 $categories = $catStmt->fetchAll();
 
+// Errors are keyed by field name so the form can show each one next to its field.
 $errors = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -28,15 +30,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $year       = trim($_POST['year_published'] ?? '');
     $quantity   = trim($_POST['quantity'] ?? '');
 
-    if ($title === '')  { $errors[] = 'Title is required.'; }
-    if ($author === '') { $errors[] = 'Author is required.'; }
-    if ($year !== '' && (!ctype_digit($year) || (int)$year < 1000 || (int)$year > (int)date('Y') + 1)) {
-        $errors[] = 'Year published is not valid.';
+    if ($title === '')  { $errors['title']  = 'Title is required.'; }
+    if ($author === '') { $errors['author'] = 'Author is required.'; }
+    if ($isbn === '') {
+        $errors['isbn'] = 'ISBN is required.';
+    } elseif (!preg_match('/^(\d{9}[\dX]|\d{13})$/i', preg_replace('/[\s-]/', '', $isbn))) {
+        $errors['isbn'] = 'ISBN must have 10 or 13 digits.';
+    }
+    if ($categoryId <= 0) { $errors['category_id'] = 'Select a category.'; }
+    if ($year === '') {
+        $errors['year_published'] = 'Year published is required.';
+    } elseif (!ctype_digit($year) || (int)$year < 1000 || (int)$year > (int)date('Y') + 1) {
+        $errors['year_published'] = 'Year published is not valid.';
     }
     if ($quantity === '' || !ctype_digit($quantity)) {
-        $errors[] = 'Quantity must be a number, 0 or higher.';
+        $errors['quantity'] = 'Quantity must be a number, 0 or higher.';
     }
 
+    // Another book must not already use this ISBN (the column is UNIQUE).
+    if (!isset($errors['isbn'])) {
+        $dup = $pdo->prepare('SELECT id FROM books WHERE isbn = :isbn AND id <> :id');
+        $dup->execute([':isbn' => $isbn, ':id' => $id]);
+        if ($dup->fetch()) {
+            $errors['isbn'] = 'Another book already has this ISBN.';
+        }
+    }
+
+    // Show what the user typed again if something is wrong.
     $book['title']          = $title;
     $book['author']         = $author;
     $book['isbn']           = $isbn;
@@ -45,89 +65,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $book['quantity']       = $quantity;
 
     if (!$errors) {
-        $update = $pdo->prepare(
-            'UPDATE books
-             SET title = :title, author = :author, isbn = :isbn,
-                 category_id = :category_id, year_published = :year,
-                 quantity = :quantity
-             WHERE id = :id'
-        );
-        $update->execute([
-            ':title'       => $title,
-            ':author'      => $author,
-            ':isbn'        => $isbn,
-            ':category_id' => $categoryId > 0 ? $categoryId : null,
-            ':year'        => $year !== '' ? (int)$year : null,
-            ':quantity'    => (int)$quantity,
-            ':id'          => $id,
-        ]);
-        header('Location: list.php?updated=1');
-        exit;
+        try {
+            $update = $pdo->prepare(
+                'UPDATE books
+                 SET title = :title, author = :author, isbn = :isbn,
+                     category_id = :category_id, year_published = :year,
+                     quantity = :quantity
+                 WHERE id = :id'
+            );
+            $update->execute([
+                ':title'       => $title,
+                ':author'      => $author,
+                ':isbn'        => $isbn,
+                ':category_id' => $categoryId,
+                ':year'        => (int)$year,
+                ':quantity'    => (int)$quantity,
+                ':id'          => $id,
+            ]);
+            header('Location: list.php?updated=1');
+            exit;
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+            $errors['form'] = 'The changes could not be saved. Please try again.';
+        }
     }
 }
+
+// --- Page (layout and form by Hassan) ---
+$pageTitle   = 'Edit book';
+$activeNav   = 'books';
+$action      = 'edit.php?id=' . $id;
+$submitLabel = 'Save changes';
+require __DIR__ . '/../includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Edit Book</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
-</head>
-<body>
-    <h1>Edit Book</h1>
-
-    <?php if ($errors): ?>
-        <ul>
-            <?php foreach ($errors as $error): ?>
-                <li><?= htmlspecialchars($error) ?></li>
-            <?php endforeach; ?>
-        </ul>
-    <?php endif; ?>
-
-    <form method="post" action="edit.php?id=<?= (int)$id ?>">
-        <input type="hidden" name="id" value="<?= (int)$id ?>">
-
-        <p>
-            <label>Title<br>
-            <input type="text" name="title" required
-                   value="<?= htmlspecialchars($book['title']) ?>"></label>
-        </p>
-        <p>
-            <label>Author<br>
-            <input type="text" name="author" required
-                   value="<?= htmlspecialchars($book['author']) ?>"></label>
-        </p>
-        <p>
-            <label>ISBN<br>
-            <input type="text" name="isbn"
-                   value="<?= htmlspecialchars((string)$book['isbn']) ?>"></label>
-        </p>
-        <p>
-            <label>Category<br>
-            <select name="category_id">
-                <option value="0">Uncategorized</option>
-                <?php foreach ($categories as $cat): ?>
-                    <option value="<?= (int)$cat['id'] ?>"
-                        <?= (int)$book['category_id'] === (int)$cat['id'] ? 'selected' : '' ?>>
-                        <?= htmlspecialchars($cat['name']) ?>
-                    </option>
-                <?php endforeach; ?>
-            </select></label>
-        </p>
-        <p>
-            <label>Year published<br>
-            <input type="number" name="year_published" min="1000"
-                   value="<?= htmlspecialchars((string)$book['year_published']) ?>"></label>
-        </p>
-        <p>
-            <label>Quantity<br>
-            <input type="number" name="quantity" min="0" required
-                   value="<?= htmlspecialchars((string)$book['quantity']) ?>"></label>
-        </p>
-
-        <button type="submit">Save Changes</button>
-        <a href="list.php">Cancel</a>
-    </form>
-</body>
-</html>
+<div class="page-head">
+  <div>
+    <h1>Edit book</h1>
+    <p>Fields marked * are required.</p>
+  </div>
+</div>
+<?php
+require __DIR__ . '/../includes/book_form.php';   // uses $book, $categories, $errors, $action, $submitLabel
+require __DIR__ . '/../includes/footer.php';
