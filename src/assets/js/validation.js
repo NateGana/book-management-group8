@@ -5,7 +5,7 @@
  *
  * Works on any <form data-validate-form novalidate>.
  * Reads the normal HTML attributes: required, minlength, maxlength, min, max.
- * Extra rule: data-rule="isbn" (ISBN-10 / ISBN-13 with check digit).
+ * Extra rule: data-rule="isbn" (10 or 13 digits; hyphens and spaces are allowed).
  *
  * NOTE: this only improves the user experience. The PHP code must still
  * validate every value on the server (prepared statements + checks).
@@ -19,28 +19,11 @@
     return value.replace(/[\s-]/g, '').toUpperCase();
   }
 
-  function isValidIsbn10(digits) {
-    if (!/^\d{9}[\dX]$/.test(digits)) return false;
-    var sum = 0;
-    for (var i = 0; i < 10; i++) {
-      var ch = digits.charAt(i);
-      sum += (10 - i) * (ch === 'X' ? 10 : parseInt(ch, 10));
-    }
-    return sum % 11 === 0;
-  }
-
-  function isValidIsbn13(digits) {
-    if (!/^\d{13}$/.test(digits)) return false;
-    var sum = 0;
-    for (var i = 0; i < 13; i++) {
-      sum += parseInt(digits.charAt(i), 10) * (i % 2 === 0 ? 1 : 3);
-    }
-    return sum % 10 === 0;
-  }
-
+  // Format check only (10 or 13 characters). The check digit is NOT verified,
+  // because the sample data contains ISBNs that would fail it.
   function isValidIsbn(value) {
     var digits = cleanIsbn(value);
-    return digits.length === 10 ? isValidIsbn10(digits) : isValidIsbn13(digits);
+    return /^\d{9}[\dX]$/.test(digits) || /^\d{13}$/.test(digits);
   }
 
   /* ---------- Field helpers ---------- */
@@ -92,7 +75,7 @@
     }
 
     if (field.getAttribute('data-rule') === 'isbn' && !isValidIsbn(value)) {
-      return 'Enter a valid ISBN-10 or ISBN-13, for example 978-0-13-468599-1.';
+      return 'ISBN must have 10 or 13 digits, for example 978-0-13-468599-1.';
     }
     return '';
   }

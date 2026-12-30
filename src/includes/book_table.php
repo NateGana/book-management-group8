@@ -5,9 +5,9 @@
  *
  * VARIABLES
  *   $books  array  rows with keys:
- *                  id, title, author, isbn, category_name,
+ *                  id, title, author, isbn, category (or category_name),
  *                  year_published, quantity
- *                  (category_name comes from JOIN categories ... c.name AS category_name)
+ *                  (the category name comes from a JOIN: c.name AS category)
  *
  * LINKS / FORMS GENERATED
  *   Edit   -> GET  /books/edit.php?id=<id>
@@ -44,7 +44,7 @@ $total = count($books);
             <td data-label="Title"><span class="book-title"><?= e($row['title']) ?></span></td>
             <td data-label="Author"><?= e($row['author']) ?></td>
             <td data-label="ISBN"><span class="isbn"><?= e($row['isbn']) ?></span></td>
-            <td data-label="Category"><span class="badge"><?= e($row['category_name'] ?? 'Uncategorized') ?></span></td>
+            <td data-label="Category"><span class="badge"><?= e($row['category_name'] ?? $row['category'] ?? 'Uncategorized') ?></span></td>
             <td data-label="Year" class="col-num"><?= e($row['year_published']) ?></td>
             <td data-label="Qty" class="col-num">
               <?php if ((int) $row['quantity'] === 0): ?>

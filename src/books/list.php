@@ -1,6 +1,6 @@
 <?php
-// TODO: Ortiz - List books: table of all books from the database.
-// Also add search by title or author and a filter by category (prepared statements only).
+// List books with search and category filter (Ortiz).
+// Only the page layout below was changed by Hassan: it uses includes/ (layout, search bar, table).
 
 require_once __DIR__ . '/../config/db.php';
 
@@ -39,72 +39,25 @@ $categories = $catStmt->fetchAll();
 $updated = isset($_GET['updated']);
 $deleted = isset($_GET['deleted']);
 $added   = isset($_GET['added']);
+
+// --- Page (layout and partials by Hassan) ---
+$pageTitle = 'Books';
+$activeNav = 'books';
+require __DIR__ . '/../includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Books</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
-</head>
-<body>
-    <h1>Book List</h1>
-    <p><a href="add.php">+ Add Book</a> | <a href="../categories/index.php">Categories</a></p>
+<div class="page-head">
+  <div>
+    <h1>Books</h1>
+    <p>Search, filter and manage the catalog.</p>
+  </div>
+  <a class="btn" href="/books/add.php">Add book</a>
+</div>
 
-    <?php if ($added): ?><p>Book added.</p><?php endif; ?>
-    <?php if ($updated): ?><p>Book updated.</p><?php endif; ?>
-    <?php if ($deleted): ?><p>Book deleted.</p><?php endif; ?>
+<?php
+if ($added)   { ui_alert('success', 'Book added successfully.'); }
+if ($updated) { ui_alert('success', 'Book updated successfully.'); }
+if ($deleted) { ui_alert('success', 'Book deleted.'); }
 
-    <form method="get" action="list.php">
-        <input type="text" name="search" placeholder="Search title or author"
-               value="<?= htmlspecialchars($search) ?>">
-        <select name="category">
-            <option value="0">All categories</option>
-            <?php foreach ($categories as $cat): ?>
-                <option value="<?= (int)$cat['id'] ?>"
-                    <?= $categoryId === (int)$cat['id'] ? 'selected' : '' ?>>
-                    <?= htmlspecialchars($cat['name']) ?>
-                </option>
-            <?php endforeach; ?>
-        </select>
-        <button type="submit">Search</button>
-        <a href="list.php">Reset</a>
-    </form>
-
-    <table border="1" cellpadding="6">
-        <thead>
-            <tr>
-                <th>Title</th>
-                <th>Author</th>
-                <th>ISBN</th>
-                <th>Category</th>
-                <th>Year</th>
-                <th>Qty</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php if (empty($books)): ?>
-                <tr><td colspan="7">No books found.</td></tr>
-            <?php endif; ?>
-
-            <?php foreach ($books as $book): ?>
-                <tr>
-                    <td><?= htmlspecialchars($book['title']) ?></td>
-                    <td><?= htmlspecialchars($book['author']) ?></td>
-                    <td><?= htmlspecialchars($book['isbn']) ?></td>
-                    <td><?= htmlspecialchars($book['category'] ?? 'Uncategorized') ?></td>
-                    <td><?= htmlspecialchars((string)$book['year_published']) ?></td>
-                    <td><?= (int)$book['quantity'] ?></td>
-                    <td>
-                        <a href="edit.php?id=<?= (int)$book['id'] ?>">Edit</a> |
-                        <a href="delete.php?id=<?= (int)$book['id'] ?>"
-                           onclick="return confirm('Delete this book?');">Delete</a>
-                    </td>
-                </tr>
-            <?php endforeach; ?>
-        </tbody>
-    </table>
-</body>
-</html>
+require __DIR__ . '/../includes/search_form.php';   // uses $search, $categoryId, $categories
+require __DIR__ . '/../includes/book_table.php';    // uses $books
+require __DIR__ . '/../includes/footer.php';
